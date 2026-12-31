@@ -1,5 +1,9 @@
 import { BusyContext } from '@civ-clone/core-unit/BusyRegistry';
 import {
+  PendingEffectRegistry,
+  instance as pendingEffectRegistryInstance,
+} from '@civ-clone/core-pending-effect';
+import {
   RuleRegistry,
   instance as ruleRegistryInstance,
 } from '@civ-clone/core-rule/RuleRegistry';
@@ -34,9 +38,10 @@ export class Fortify extends DelayedAction {
     unit: Unit,
     ruleRegistry: RuleRegistry = ruleRegistryInstance,
     turn: Turn = turnInstance,
-    unitImprovementRegistry: UnitImprovementRegistry = unitImprovementRegistryInstance
+    unitImprovementRegistry: UnitImprovementRegistry = unitImprovementRegistryInstance,
+    pendingEffects: PendingEffectRegistry = pendingEffectRegistryInstance
   ) {
-    super(from, to, unit, ruleRegistry, turn);
+    super(from, to, unit, ruleRegistry, turn, pendingEffects);
 
     this._unitImprovementRegistry = unitImprovementRegistry;
   }
@@ -101,7 +106,8 @@ registerDelayedAction({
       context.turn,
       (
         context as { unitImprovements?: UnitImprovementRegistry }
-      ).unitImprovements
+      ).unitImprovements,
+      context.pendingEffects
     ),
   complete: (unit, pendingEffect, action) => Fortify.complete(action),
 });
