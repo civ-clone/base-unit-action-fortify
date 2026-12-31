@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/base-unit-action-fortify",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "repository": "git@github.com:civ-clone/base-unit-action-fortify.git",
   "keywords": [
     "typescript",
@@ -36,6 +36,7 @@
   },
   "dependencies": {
     "@civ-clone/base-unit-improvement-fortified": "^0.1.0",
+    "@civ-clone/core-pending-effect": "^0.1.0",
     "@civ-clone/core-rule": "^0.1.0",
     "@civ-clone/core-turn-based-game": "^0.1.0",
     "@civ-clone/core-unit": "^0.1.33",

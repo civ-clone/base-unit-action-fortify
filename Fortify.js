@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Fortify = exports.COMPLETE = void 0;
+const core_pending_effect_1 = require("@civ-clone/core-pending-effect");
 const RuleRegistry_1 = require("@civ-clone/core-rule/RuleRegistry");
 const Turn_1 = require("@civ-clone/core-turn-based-game/Turn");
 const UnitImprovementRegistry_1 = require("@civ-clone/core-unit-improvement/UnitImprovementRegistry");
@@ -15,8 +16,8 @@ const registerDelayedAction_1 = require("@civ-clone/core-unit/registerDelayedAct
 const BusyRegistry_1 = require("@civ-clone/core-unit/BusyRegistry");
 exports.COMPLETE = 'base-unit-action-fortify:complete';
 class Fortify extends DelayedAction_1.default {
-    constructor(from, to, unit, ruleRegistry = RuleRegistry_1.instance, turn = Turn_1.instance, unitImprovementRegistry = UnitImprovementRegistry_1.instance) {
-        super(from, to, unit, ruleRegistry, turn);
+    constructor(from, to, unit, ruleRegistry = RuleRegistry_1.instance, turn = Turn_1.instance, unitImprovementRegistry = UnitImprovementRegistry_1.instance, pendingEffects = core_pending_effect_1.instance) {
+        super(from, to, unit, ruleRegistry, turn, pendingEffects);
         this._unitImprovementRegistry = unitImprovementRegistry;
     }
     perform() {
@@ -64,7 +65,7 @@ exports.Fortify = Fortify;
     handler: exports.COMPLETE,
     // Built from the game the unit is loaded into, so finishing after a load writes where that game looks
     //  (civ-clone/web-renderer#248).
-    action: (unit, context) => new Fortify(unit.tile(), unit.tile(), unit, context.rules, context.turn, context.unitImprovements),
+    action: (unit, context) => new Fortify(unit.tile(), unit.tile(), unit, context.rules, context.turn, context.unitImprovements, context.pendingEffects),
     complete: (unit, pendingEffect, action) => Fortify.complete(action),
 });
 // `Fortified` is the state it arrives at: permanent until something else
